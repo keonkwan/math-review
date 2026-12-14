@@ -63,7 +63,7 @@
 | `tests/tests.html`, `tests/harness.js`, `tests/*.test.js` | 브라우저 테스트 페이지 |
 | `mockups/*.html` | 화면 미리보기(확정 후 교사 동의를 받아 삭제) |
 
-**테스트 실행 방법(모든 Task 공통):** 내장 브라우저로 `file:///C:/dev/rationals/tests/tests.html`을 열고 페이지 텍스트를 읽는다. 통과 기준: 맨 위 줄 `통과 N / 실패 0`. (내장 브라우저에서 스크립트가 실행되지 않으면 교사에게 이 파일을 더블클릭해 결과 줄을 알려 달라고 요청한다.)
+**테스트 실행 방법(모든 Task 공통):** 로컬 서버(`scratchpad/serve.ps1`, PowerShell HttpListener)를 띄우고 내장 브라우저로 `http://localhost:8765/tests/tests.html`을 열어 페이지 텍스트를 읽는다. 통과 기준: 맨 위 줄 `통과 N / 실패 0`. (내장 브라우저에서 스크립트가 실행되지 않으면 교사에게 이 파일을 더블클릭해 결과 줄을 알려 달라고 요청한다.)
 
 ---
 

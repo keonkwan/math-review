@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인 시험 페이지</title>
+  <style>
+    body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; color: #222; line-height: 1.6; }
+    h1 { font-size: 22px; }
+    .step { border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+    .step h2 { font-size: 16px; margin: 0 0 6px; }
+    .ok { color: #1a7f37; font-weight: bold; }
+    .bad { color: #c62828; font-weight: bold; }
+    .muted { color: #777; }
+    button { font-size: 15px; padding: 8px 16px; border-radius: 8px; border: 1px solid #888; background: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    pre { background: #f6f6f6; padding: 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>로그인 시험 페이지</h1>
+  <p class="muted">구글 로그인 → 서버 확인이 한 바퀴 도는지 확인하는 페이지입니다. 학생에게 보여 주는 화면이 아닙니다.</p>
+
+  <div class="step" id="step-env">
+    <h2>0. 설정 확인</h2>
+    <div id="env-result">확인 중…</div>
+  </div>
+
+  <div class="step">
+    <h2>1. 구글 로그인</h2>
+    <div id="google-button"></div>
+    <div id="login-result" class="muted">아직 로그인하지 않았습니다.</div>
+  </div>
+
+  <div class="step">
+    <h2>2. 서버 확인</h2>
+    <button id="server-check" disabled>서버 확인</button>
+    <div id="server-result" class="muted">로그인한 뒤 눌러 주세요.</div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="login-test.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="LoginTest.onGoogleLoaded()"></script>
+</body>
+</html>
