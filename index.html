@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>중학교 1학년 수학 복습</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 첫 화면 -->
+  <section id="screen-home" class="screen">
+    <div class="topbar">
+      <span class="title">🧮 중학교 1학년 수학 복습</span>
+      <span class="spacer"></span>
+      <span id="home-user"></span>
+      <button class="btn small" data-go="ranking">🏆 랭킹 보기</button>
+    </div>
+    <div class="main home-main">
+      <div class="welcome">
+        <span class="hello">어떤 단원을 복습할까요?</span>
+        <span class="muted">[개념확인] → [연습] → [랭킹 도전] 순서로 해 보세요!</span>
+      </div>
+      <div id="chapters" class="chapters"></div>
+    </div>
+  </section>
+
+  <!-- 소단원 화면 -->
+  <section id="screen-unit" class="screen">
+    <div class="topbar">
+      <button class="btn small ghost" data-go="home">← 단원 목록</button>
+      <span class="title" id="unit-title"></span>
+    </div>
+    <div class="main unit-main">
+      <div class="menu-group">
+        <h3>배우기</h3>
+        <button class="menu" data-start="concept"><span class="ico">📖</span><b>개념확인</b><span class="muted">읽고 직접 눌러 보며 원리 익히기</span></button>
+        <button class="menu" data-start="practice"><span class="ico">✏️</span><b>연습</b><span class="muted">10문제 · 틀리면 어디서 실수했는지 알려 줘요</span></button>
+      </div>
+      <div class="menu-group">
+        <h3>랭킹 도전</h3>
+        <button class="menu" data-start="attack"><span class="ico">🏁</span><b>타임어택</b><span class="muted">10문제를 얼마나 빨리 · 틀리면 +5초</span></button>
+        <button class="menu" data-start="speed"><span class="ico">⚡</span><b>스피드</b><span class="muted">60초 동안 몇 문제나 · 틀리면 1초 멈춤</span></button>
+        <button class="menu small-menu" data-go="ranking"><span class="ico">🏆</span><b>랭킹 보기</b></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 개념확인 (6단계에서 채움) -->
+  <section id="screen-concept" class="screen">
+    <div class="topbar">
+      <button class="btn small ghost" data-go="unit">← 돌아가기</button>
+      <span class="title">📖 개념확인</span>
+    </div>
+    <div class="main center-msg"><p class="muted">개념확인 카드는 다음 단계에서 만듭니다.</p></div>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section id="screen-play" class="screen">
+    <div class="topbar">
+      <button class="btn small ghost" id="play-quit">✕ 그만하기</button>
+      <span class="chip" id="play-chip"></span>
+      <span class="spacer"></span>
+      <span class="score" id="play-score"></span>
+    </div>
+    <div class="main play-main">
+      <div class="status" id="play-status"></div>
+      <div class="card question" id="play-question"></div>
+      <div class="choices" id="play-choices"></div>
+      <div class="feedback" id="play-feedback"></div>
+      <div class="countdown" id="play-countdown"></div>
+    </div>
+  </section>
+
+  <!-- 결과 · 틀린 문제 돌아보기 -->
+  <section id="screen-result" class="screen">
+    <div class="topbar">
+      <span class="title" id="result-title">결과</span>
+      <span class="spacer"></span>
+      <button class="btn small ghost" data-go="unit">소단원으로</button>
+    </div>
+    <div class="main result-main">
+      <div class="card result-card" id="result-summary"></div>
+      <div class="review" id="result-review"></div>
+    </div>
+  </section>
+
+  <!-- 랭킹판 (8단계에서 채움) -->
+  <section id="screen-ranking" class="screen">
+    <div class="topbar">
+      <button class="btn small ghost" data-go="back">← 돌아가기</button>
+      <span class="title">🏆 랭킹판</span>
+    </div>
+    <div class="main center-msg"><p class="muted">랭킹판은 구글 로그인을 연결한 뒤(8단계) 열립니다.</p></div>
+  </section>
+
+  <!-- 별명 바꾸기 (8단계) -->
+  <section id="screen-nickname" class="screen"></section>
+  <!-- 관리 (9단계) -->
+  <section id="screen-admin" class="screen"></section>
+
+  <script src="js/config.js"></script>
+  <script src="js/mathkit.js"></script>
+  <script src="js/units.js"></script>
+  <script src="js/unit-mul.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/play.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
