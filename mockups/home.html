@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>미리보기 1 · 첫 화면</title>
+  <link rel="stylesheet" href="mock.css">
+  <style>
+    .chapters { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 16px; height: 100%; }
+    .chapter { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .chapter h2 { margin: 0 0 4px; font-size: 17px; }
+    .chapter .num { color: var(--primary); margin-right: 6px; }
+    .unit {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); font-size: 15px; font-weight: 600;
+    }
+    .unit.open { border: 2px solid var(--primary); background: var(--primary-soft); cursor: pointer; }
+    .unit.open .go { color: var(--primary); font-size: 14px; }
+    .unit.locked { color: #9aa1ad; background: #fafbfc; }
+    .unit.locked .go { font-size: 12px; font-weight: 500; }
+    .welcome { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .welcome .hello { font-size: 18px; font-weight: 700; }
+    .main { display: flex; flex-direction: column; }
+    .chapters { flex: 1; }
+
+    /* 로그인 전 상태 (작은 그림) */
+    .before {
+      position: absolute; left: 24px; bottom: 12px; width: 420px; padding: 10px 12px; font-size: 13px;
+      display: flex; align-items: center; gap: 10px; border: 2px dashed #8a94a6; background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="mock-nav">미리보기: <a href="home.html"><b>1 첫 화면</b></a><a href="concept.html">2 개념확인</a><a href="play.html">3 문제 풀이</a><a href="ranking.html">4 랭킹판</a></div>
+  <div class="mock-label"><b>1. 첫 화면 (로그인한 뒤)</b> — 단원·소단원 목록. 지금은 곱셈만 열려 있음</div>
+  <div class="frame">
+    <div class="topbar">
+      <span class="title">🧮 중학교 1학년 수학 복습</span>
+      <span class="spacer"></span>
+      <span class="chip">🐋 별빛고래</span>
+      <button class="btn small ghost">✏️ 별명 바꾸기</button>
+      <button class="btn small">🏆 랭킹 보기</button>
+      <button class="btn small ghost">⚙ 관리</button>
+    </div>
+    <div class="main">
+      <div class="welcome">
+        <span class="hello">어떤 단원을 복습할까요?</span>
+        <span class="muted">[개념확인] → [연습] → [랭킹 도전] 순서로 해 보세요!</span>
+      </div>
+      <div class="chapters">
+        <div class="card chapter">
+          <h2><span class="num">Ⅰ</span>정수와 유리수의 사칙계산</h2>
+          <div class="unit locked">덧셈 <span class="go">준비 중</span></div>
+          <div class="unit locked">뺄셈 <span class="go">준비 중</span></div>
+          <div class="unit open">곱셈 <span class="go">시작하기 →</span></div>
+          <div class="unit locked">나눗셈 <span class="go">준비 중</span></div>
+          <div class="unit locked">혼합계산 <span class="go">준비 중</span></div>
+        </div>
+        <div class="card chapter">
+          <h2><span class="num">Ⅱ</span>문자를 사용한 식</h2>
+          <div class="unit locked">문자를 사용한 식의 표현 <span class="go">준비 중</span></div>
+          <div class="unit locked">일차식의 덧셈과 뺄셈 <span class="go">준비 중</span></div>
+        </div>
+        <div class="card chapter">
+          <h2><span class="num">Ⅲ</span>일차방정식</h2>
+          <div class="unit locked">등식의 성질과 이항 <span class="go">준비 중</span></div>
+          <div class="unit locked">일차방정식의 풀이 <span class="go">준비 중</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card before">
+      <b>로그인 전에는:</b> 별명 자리에
+      <button class="btn small primary">G 구글 계정으로 시작</button>
+    </div>
+    <div class="note">⚙ 관리 버튼은 선생님 계정에만 보입니다.<br>곱셈을 누르면 [📖 개념확인] [✏️ 연습] [⚡ 스피드] [🏁 타임어택] [🏆 랭킹] 메뉴가 나옵니다.</div>
+  </div>
+</body>
+</html>

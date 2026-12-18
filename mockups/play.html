@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>미리보기 2 · 문제 풀이</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="mock.css">
+  <style>
+    .main { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 18px; }
+    .timer { width: 900px; display: flex; align-items: center; gap: 14px; }
+    .timer .bar { flex: 1; height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .timer .bar i { display: block; width: 70%; height: 100%; background: var(--primary); }
+    .timer .time { font-size: 24px; font-weight: 800; width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+    .question { width: 900px; height: 150px; display: flex; align-items: center; justify-content: center; font-size: 34px; }
+    .choices { width: 900px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .choice {
+      height: 92px; border-radius: 16px; border: 2px solid var(--line); background: var(--card);
+      display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; position: relative;
+    }
+    .choice .key { position: absolute; left: 16px; top: 10px; font-size: 14px; color: var(--muted); font-weight: 700; }
+    .choice.wrong { border-color: var(--bad); background: var(--bad-soft); }
+    .score { font-size: 16px; }
+    .score b { font-size: 22px; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="mock-nav">미리보기: <a href="home.html">1 첫 화면</a><a href="concept.html">2 개념확인</a><a href="play.html"><b>3 문제 풀이</b></a><a href="ranking.html">4 랭킹판</a></div>
+  <div class="mock-label"><b>3. 문제 풀이 (⚡ 스피드)</b> — 가로줄 분수 보기 4개가 스크롤 없이 들어가는지 확인. 오른쪽 아래 보기는 '틀렸을 때 빨간 표시' 예시</div>
+  <div class="frame">
+    <div class="topbar">
+      <button class="btn small ghost">✕ 그만하기</button>
+      <span class="chip">⚡ 스피드 · 곱셈</span>
+      <span class="spacer"></span>
+      <span class="score">맞힌 수 <b>12</b> · 틀린 수 2</span>
+    </div>
+    <div class="main">
+      <div class="timer"><div class="bar"><i></i></div><div class="time">0:42</div></div>
+      <div class="card question" data-tex="\left(-\frac{2}{3}\right)\times\frac{3}{4}"></div>
+      <div class="choices">
+        <div class="choice"><span class="key">1</span><span data-tex="-\frac{1}{2}"></span></div>
+        <div class="choice"><span class="key">2</span><span data-tex="\frac{1}{2}"></span></div>
+        <div class="choice"><span class="key">3</span><span data-tex="-\frac{8}{9}"></span></div>
+        <div class="choice wrong"><span class="key">4</span><span data-tex="\frac{1}{7}"></span></div>
+      </div>
+    </div>
+    <div class="note">타임어택(🏁)은 위쪽이 "3 / 10번째 문제 · 0:27.4 (+벌점 5초)"로 바뀝니다.<br>연습(✏️)은 타이머 없이, 고르면 아래에 피드백과 [다음] 버튼이 나옵니다.</div>
+  </div>
+  <script>
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      katex.render(el.getAttribute('data-tex'), el, { throwOnError: false });
+    });
+  </script>
+</body>
+</html>

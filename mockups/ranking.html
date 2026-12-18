@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>미리보기 4 · 랭킹판</title>
+  <link rel="stylesheet" href="mock.css">
+  <style>
+    .main { display: grid; grid-template-columns: 260px 1fr; gap: 16px; padding-bottom: 12px; }
+    .side { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .side h3 { margin: 4px 0; font-size: 14px; color: var(--muted); }
+    .opt { padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid transparent; }
+    .opt.on { background: var(--primary-soft); color: var(--primary); border-color: #c5d0ff; }
+    .opt.off { color: #9aa1ad; }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .board { display: flex; flex-direction: column; min-height: 0; }
+    .board-head { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+    .board-head h2 { margin: 0; font-size: 19px; }
+    table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 8px 18px; }
+    td { padding: 9px 18px; border-top: 1px solid #f0f1f4; }
+    td.rank { width: 70px; font-weight: 800; }
+    td.rec { font-weight: 700; font-variant-numeric: tabular-nums; }
+    td.date { color: var(--muted); font-size: 14px; width: 120px; }
+    tr.me td { background: #fff4d6; }
+    tr.me td:first-child { box-shadow: inset 4px 0 var(--accent); }
+    .gap td { text-align: center; color: var(--muted); padding: 4px; }
+    .scroll { overflow: hidden; flex: 1; min-height: 0; }
+    table.mine { border-top: 2px solid var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="mock-nav">미리보기: <a href="home.html">1 첫 화면</a><a href="concept.html">2 개념확인</a><a href="play.html">3 문제 풀이</a><a href="ranking.html"><b>4 랭킹판</b></a></div>
+  <div class="mock-label"><b>4. 랭킹판</b> — 왼쪽에서 소단원·모드 고르기, 오른쪽 전체 순위. 내 줄은 노란색</div>
+  <div class="frame">
+    <div class="topbar">
+      <button class="btn small ghost">← 돌아가기</button>
+      <span class="title" style="font-size:18px">🏆 랭킹판</span>
+      <span class="muted" style="font-size:14px">시즌: 2026 학년말</span>
+      <span class="spacer"></span>
+      <span class="chip">🐋 별빛고래 · 63위</span>
+    </div>
+    <div class="main">
+      <div class="card side">
+        <h3>모드</h3>
+        <div class="modes"><div class="opt on">🏁 타임어택</div><div class="opt">⚡ 스피드</div></div>
+        <h3>소단원</h3>
+        <div class="opt off">덧셈 (준비 중)</div>
+        <div class="opt off">뺄셈 (준비 중)</div>
+        <div class="opt on">곱셈</div>
+        <div class="opt off">나눗셈 (준비 중)</div>
+        <div class="opt off">… 그 외 5개</div>
+      </div>
+      <div class="card board">
+        <div class="board-head">
+          <h2>곱셈 · 🏁 타임어택 (10문제)</h2>
+          <span class="muted" style="font-size:14px">참가 87명 · 기록이 짧은 순 · 50위까지 공개</span>
+          <span class="spacer" style="flex:1"></span>
+          <button class="btn small ghost">↻ 새로고침</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <tr><th>순위</th><th>별명</th><th>기록 (벌점 포함)</th><th>날짜</th></tr>
+            <tr><td class="rank">🥇 1</td><td>번개호랑이</td><td class="rec">21.4초</td><td class="date">12/18</td></tr>
+            <tr><td class="rank">🥈 2</td><td>김민수</td><td class="rec">23.9초</td><td class="date">12/17</td></tr>
+            <tr><td class="rank">🥉 3</td><td>푸른고양이</td><td class="rec">25.0초 <span class="muted">(오답 1)</span></td><td class="date">12/18</td></tr>
+            <tr><td class="rank">4</td><td>졸린판다</td><td class="rec">26.2초</td><td class="date">12/16</td></tr>
+            <tr><td class="rank">5</td><td>은하돌고래</td><td class="rec">27.7초</td><td class="date">12/18</td></tr>
+            <tr><td class="rank">5</td><td>노란병아리</td><td class="rec">27.7초</td><td class="date">12/17</td></tr>
+            <tr><td class="rank">5</td><td>하늘다람쥐</td><td class="rec">27.7초</td><td class="date">12/15</td></tr>
+            <tr><td class="rank">8</td><td>수학천재1101</td><td class="rec">28.1초 <span class="muted">(오답 1)</span></td><td class="date">12/17</td></tr>
+            <tr class="gap"><td colspan="4">⋮ (스크롤해서 50위까지)</td></tr>
+            <tr><td class="rank">50</td><td>노을여우</td><td class="rec">49.3초 <span class="muted">(오답 2)</span></td><td class="date">12/16</td></tr>
+          </table>
+        </div>
+        <table class="mine"><tr class="me"><td class="rank">63</td><td>🐋 별빛고래 (나)</td><td class="rec">55.8초 <span class="muted">(오답 3)</span></td><td class="date">12/18</td></tr></table>
+      </div>
+    </div>
+    <div class="note">동점(27.7초 세 명)은 공동 5위, 최근 기록이 위. 다음은 8위.<br>50위 안에 들면 내 줄이 목록 안에서 노란색으로 표시됩니다.<br>50위 밖이면 맨 아래에 내 순위만 따로 보입니다.<br>랭킹 공개가 꺼져 있으면 표 대신 "지금은 랭킹이 공개되지 않아요".</div>
+  </div>
+</body>
+</html>

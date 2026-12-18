@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>미리보기 3 · 개념확인</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="mock.css">
+  <style>
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+    .dots i.on { background: var(--primary); }
+    .main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; padding-bottom: 12px; }
+    .left, .right { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    h2 { margin: 0; font-size: 20px; }
+    .read { font-size: 16px; line-height: 1.7; background: #f8f9fc; border-radius: 10px; padding: 10px 14px; }
+    .read b { color: var(--primary); }
+    .controls { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+    .controls select { font: inherit; font-size: 18px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); }
+    .result { font-size: 18px; font-weight: 700; color: var(--good); }
+    .right h3 { margin: 0; font-size: 16px; color: var(--muted); }
+    .q { font-size: 22px; text-align: center; padding: 8px 0; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .choice { height: 58px; border: 2px solid var(--line); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+    .choice.right-answer { border-color: var(--good); background: var(--good-soft); }
+    .feedback { font-size: 14px; line-height: 1.6; background: var(--good-soft); color: #1e5e2b; border-radius: 10px; padding: 8px 12px; }
+    .bottom { display: flex; justify-content: space-between; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <div class="mock-nav">미리보기: <a href="home.html">1 첫 화면</a><a href="concept.html"><b>2 개념확인</b></a><a href="play.html">3 문제 풀이</a><a href="ranking.html">4 랭킹판</a></div>
+  <div class="mock-label"><b>2. 개념확인 카드 (1/5 수직선 모델)</b> — 좌우 2단: 왼쪽 읽기·조작, 오른쪽 확인 문제</div>
+  <div class="frame">
+    <div class="topbar">
+      <button class="btn small ghost">← 곱셈</button>
+      <span class="chip">📖 개념확인</span>
+      <span class="title" style="font-size:17px">정수와 유리수의 곱셈</span>
+      <span class="spacer"></span>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <span class="muted" style="font-size:14px">1 / 5</span>
+    </div>
+    <div class="main">
+      <div class="card left">
+        <h2>① 수직선으로 곱셈 보기</h2>
+        <div class="read">
+          <b>0에서 출발</b>해요. <span data-tex="(+3)\times(+2)"></span>는 <b>3칸씩 오른쪽으로 2번</b> 뛰는 것이에요.<br>
+          곱하는 수가 <b>음수</b>이면 뛰는 <b>방향이 반대</b>가 돼요.
+        </div>
+        <svg viewBox="0 0 760 130" width="100%" height="130">
+          <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b5bdb"/></marker></defs>
+          <line x1="20" y1="95" x2="740" y2="95" stroke="#555" stroke-width="2"/>
+          <g font-size="14" text-anchor="middle" fill="#333">
+            <!-- -8..8, 0 at x=380, 1 unit = 42px -->
+            <g id="ticks"></g>
+          </g>
+          <path d="M380,92 Q443,30 506,92" fill="none" stroke="#3b5bdb" stroke-width="3" marker-end="url(#ah)"/>
+          <path d="M506,92 Q569,30 632,92" fill="none" stroke="#3b5bdb" stroke-width="3" marker-end="url(#ah)"/>
+          <text x="443" y="40" font-size="15" text-anchor="middle" fill="#3b5bdb" font-weight="700">+3</text>
+          <text x="569" y="40" font-size="15" text-anchor="middle" fill="#3b5bdb" font-weight="700">+3</text>
+          <circle cx="632" cy="95" r="7" fill="#2b8a3e"/>
+        </svg>
+        <div class="controls">
+          <select><option>+3</option></select> × <select><option>+2</option></select>
+          <button class="btn primary">이동 ▶</button>
+          <span class="result">도착: +6</span>
+        </div>
+        <div class="bottom"><button class="btn" disabled>← 이전</button><button class="btn primary">다음 카드 →</button></div>
+      </div>
+      <div class="card right">
+        <h3>✔ 확인 문제</h3>
+        <div class="q">수직선에서 <span data-tex="(+3)\times(-2)"></span>의 도착점은?</div>
+        <div class="choices">
+          <div class="choice right-answer" data-tex="-6"></div>
+          <div class="choice" data-tex="+6"></div>
+          <div class="choice" data-tex="+1"></div>
+          <div class="choice" data-tex="-5"></div>
+        </div>
+        <div class="feedback">정답! 곱하는 수가 −2라서 3칸씩 <b>왼쪽</b>으로 2번 뛰어 −6에 도착해요.</div>
+      </div>
+    </div>
+    <div class="note">카드 2~5도 같은 틀: 왼쪽에서 표 채우기 / 부호 카드 누르기 / 부호·기약분수 고르기 / 거듭제곱 펼치기.</div>
+  </div>
+  <script>
+    var g = document.getElementById('ticks'), s = '';
+    for (var n = -8; n <= 8; n++) {
+      var x = 380 + n * 42;
+      s += '<line x1="' + x + '" y1="88" x2="' + x + '" y2="102" stroke="#555" stroke-width="' + (n === 0 ? 3 : 1.5) + '"/>';
+      s += '<text x="' + x + '" y="122"' + (n === 0 ? ' font-weight="700"' : '') + '>' + (n > 0 ? '+' + n : n) + '</text>';
+    }
+    g.innerHTML = s;
+    document.querySelectorAll('[data-tex]').forEach(function (el) {
+      katex.render(el.getAttribute('data-tex'), el, { throwOnError: false });
+    });
+  </script>
+</body>
+</html>

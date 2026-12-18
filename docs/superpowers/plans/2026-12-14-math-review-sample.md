@@ -19,7 +19,8 @@
 - 수식은 KaTeX, 분수는 가로줄 분수(`\frac`), 식 맨 앞이 아닌 음수는 괄호: `3 \times (-2)`.
 - 스피드: 60초, 오답 시 버튼 1초 잠금. 타임어택: 10문제, 오답 1개당 +5초. 연습: 10문제 세트.
 - 랭킹 게임 중 문항별 풀이 없음(빨간 표시 약 0.5초). 끝나면 결과 → 틀린 문제 돌아보기 → 랭킹판.
-- 랭킹: 학생·랭킹판마다 최고 기록 1개. 스피드는 맞힌 개수↓·오답↑·시각↑ 순, 타임어택은 (시간+벌점)↑·시각↑ 순.
+- 랭킹: 학생·랭킹판마다 최고 기록 1개. 순위 기준은 스피드 맞힌 개수↓·오답↑, 타임어택 (시간+벌점)↑. 기준이 같으면 **공동 순위**(1,2,2,4 방식)이고, 공동 순위 안에서는 **최근 기록(recordedAt 큰 쪽)이 위**. 표시: **50위까지(50위 공동 순위는 모두) + 내 순위**, 랭킹판 기본 모드는 **타임어택**.
+- 첫 화면 제목: "중학교 1학년 수학 복습", 안내: "[개념확인] → [연습] → [랭킹 도전] 순서로 해 보세요!"
 - 랭킹판은 학생 도메인 로그인 계정과 관리자만 열람.
 - 기록 저장은 '참여 계정 앞부분'(예: `sr261`)과 일치하는 계정만.
 - 별명: 2~10자, 한글·영문·숫자만, 중복 불가, 금칙어 거부. 기록은 이메일에 연결.
@@ -346,11 +347,12 @@ test('jumps: 음수를 곱하면 왼쪽 방향 반대', () => {
   - `normalizeForBan(s) -> string` — 소문자, 공백·숫자·특수문자 제거
   - `validateNickname(name, bannedWords, takenLower) -> {ok, reason}` — reason: `'length'|'chars'|'banned'|'taken'`. `takenLower`는 다른 학생 별명(소문자) Set.
   - `randomNickname(rng, takenLower) -> string` — 형용사+동물(각 20개 이상), 겹치면 두 자리 숫자 붙임
-  - `compareRecords(mode, a, b) -> number` — 음수면 a가 더 좋음. 기록 형식 `{score, wrong, timeMs, recordedAt}`
+  - `rankKeyCompare(mode, a, b) -> number` — 순위 기준만 비교(스피드: score↓, wrong↑ / 타임어택: timeMs↑). 0이면 공동 순위.
+  - `compareRecords(mode, a, b) -> number` — 정렬용: `rankKeyCompare`가 0이면 recordedAt이 큰(최근) 쪽이 앞. 음수면 a가 앞. 기록 형식 `{score, wrong, timeMs, recordedAt}`
     - 칸 의미 고정: `score` = 맞힌 개수(두 모드 공통), `wrong` = 틀린 개수, `timeMs` = 스피드는 60000, 타임어택은 경과 시간 + 5000×wrong(벌점 포함 기록), `recordedAt` = **숫자(Unix ms)**. 시트에도 숫자로 저장하고 화면 표시 때만 날짜로 바꾼다.
   - `isPlausible(mode, rec) -> boolean` — 임시 기준 `LIMITS = {speedMaxScore: 50, attackMinMs: 8000}`, 타임어택은 **벌점 포함 `timeMs`** 기준 (설계: 기준값은 교사와 나중에 확정)
   - `bestOf(mode, records) -> record|null` — `status !== '삭제됨'`만 대상
-  - `buildRanking(mode, bestRows, nicknameByEmail, meEmail) -> [{rank, nickname, score, wrong, timeMs, recordedAt, isMe}]` — 이메일은 결과에 넣지 않는다.
+  - `buildRanking(mode, bestRows, nicknameByEmail, meEmail, limit = 50) -> {rows: [{rank, nickname, score, wrong, timeMs, recordedAt, isMe}], me: row|null, total}` — 공동 순위(1,2,2,4), `rank <= limit`인 줄만 `rows`에, 내 줄이 `rows`에 없으면 `me`에 따로. 이메일은 결과에 넣지 않는다.
 
 - [ ] **Step 1: 실패하는 테스트 작성** — 핵심 assertion:
 
@@ -385,7 +387,14 @@ test('validateNickname', () => {
 test('compareRecords', () => {
   ok(ServerLogic.compareRecords('speed', {score: 20, wrong: 3, recordedAt: 5}, {score: 19, wrong: 0, recordedAt: 1}) < 0);
   ok(ServerLogic.compareRecords('speed', {score: 20, wrong: 1, recordedAt: 5}, {score: 20, wrong: 2, recordedAt: 1}) < 0);
-  ok(ServerLogic.compareRecords('attack', {timeMs: 30000, recordedAt: 9}, {timeMs: 30000, recordedAt: 2}) > 0);
+  ok(ServerLogic.compareRecords('speed', {score: 20, wrong: 1, recordedAt: 9}, {score: 20, wrong: 1, recordedAt: 2}) < 0); // 동점이면 최근이 앞
+  ok(ServerLogic.compareRecords('attack', {timeMs: 30000, recordedAt: 9}, {timeMs: 30000, recordedAt: 2}) < 0);
+  eq(ServerLogic.rankKeyCompare('speed', {score: 20, wrong: 1, recordedAt: 9}, {score: 20, wrong: 1, recordedAt: 2}), 0);
+});
+test('buildRanking: 공동 순위 + 최신순, 50위 제한, 50위 밖 내 순위', () => {
+  // 점수 30,25,25,25,20 (25점 셋은 recordedAt 1,3,2) → rank [1,2,2,2,5], 25점 줄 순서는 recordedAt 3,2,1
+  // 60명 서로 다른 점수에서 limit 50 → rows 50줄, 55위인 내 기록은 me로 따로
+  // 50위에 공동 3명이면 rows는 52줄
 });
 test('bestOf: 삭제됨 제외', () => {
   const recs = [{score: 40, wrong: 0, recordedAt: 1, status: '삭제됨'}, {score: 25, wrong: 1, recordedAt: 2, status: '정상'}];
@@ -426,7 +435,7 @@ test('isPlausible', () => { eq(ServerLogic.isPlausible('speed', {score: 51}), fa
   - `Auth.init(onLogin)`, `Auth.renderButton(el)`, `Auth.idToken() -> string|null`, `Auth.isExpired(nowSec) -> boolean` (sessionStorage 보관)
   - `Api.call(action, payload) -> Promise<object>` — 실패 시 최대 2회 재시도(1초, 2초 간격). `token_expired`면 재시도 없이 reject.
   - `Api.submitResult(result) -> Promise` — 보내기 전에 localStorage `pendingResults`에 넣고, 저장 성공 시 제거. `Api.flushPending()`은 로그인 직후 호출.
-  - `Ranking.open(unitId, mode)` — 소단원·모드 선택 탭, 전체 순위, 내 줄 강조 + [내 순위로].
+  - `Ranking.open(unitId, mode)` — 모드 탭(타임어택 먼저·기본), 소단원 선택, 50위까지 목록(공동 순위 표시), 내 줄 강조 / 50위 밖이면 맨 아래 내 줄만 따로.
 
 - [ ] **Step 1: 실패하는 테스트 작성** (`tests/api.test.js`, 가짜 전송 함수 주입: `Api._setTransport(fn)`)
 
